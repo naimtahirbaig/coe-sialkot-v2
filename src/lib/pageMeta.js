@@ -38,6 +38,8 @@ export const PAGE_META = {
     desc: 'Official Punjab textbooks (e-books), model papers, pairing schemes and smart syllabus for Classes 6, 7, 8, 9 and 10. Read online or download, free.' },
   'notes-2026': { path: '/notes-2026.html', section: 'Notes & Exams', title: 'Notes &', light: 'Expected Questions', photo: 'library-1',
     desc: 'Chapter-wise MCQs and subjective questions for Classes 6, 7 and 8 in every subject, PECTAA style. 51 files to read or download.' },
+  'smart-syllabus-10': { path: '/smart-syllabus-10.html', section: 'Students', title: '10th Class', light: 'Smart Syllabus (ALP 2026–27)', photo: 'class10-sound',
+    desc: 'Every chapter test, half-book, full-book and term paper for Class 10 in 9 subjects, PECTAA Smart Syllabus (ALP 2026–27). 175 files to read or download, free.' },
   'mid-term-2026-27': { path: '/mid-term-2026-27.html', section: 'Notes & Exams', title: 'Mid-Term', light: 'SBA 2026-27', photo: 'exam-hall',
     desc: 'Date sheet and syllabus for Classes 6, 7 and 8. Papers from Monday 7 to Friday 18 December 2026.' },
   'case-register': { path: '/case-register', section: 'Teachers', title: 'UMC Case', light: 'Register', photo: 'assembly-staff',

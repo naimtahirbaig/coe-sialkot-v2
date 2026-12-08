@@ -103,7 +103,7 @@ body.toc-closed .view{left:0}
   var file = params.get('f') || '';
   var view = $('view'), pagesEl = $('pages');
   // only the school's own files can be opened here
-  if (!/^\/(notes|sba-2026-27|lesson-plans|timetables)\/[\w\-./]+\.pdf$/i.test(file) || file.indexOf('..') >= 0) {
+  if (!/^\/(notes|smart-syllabus-10|sba-2026-27|lesson-plans|timetables)\/[\w\-./]+\.pdf$/i.test(file) || file.indexOf('..') >= 0) {
     $('title').textContent = 'File not found';
     pagesEl.innerHTML = '<div class="msg"><b>This file cannot be opened</b>Open a book from the <a href="/notes-2026.html">Notes &amp; expected questions</a> page.</div>';
     $('toc').innerHTML = ''; return;
@@ -111,6 +111,21 @@ body.toc-closed .view{left:0}
   $('dl').href = file;
   $('dl').setAttribute('download', file.split('/').pop());
 
+  // 10th Class Smart Syllabus papers: title and back link from its own list
+  if (file.indexOf('/smart-syllabus-10/') === 0) {
+    var subj = file.split('/')[2];
+    $('back').href = '/smart-syllabus-10.html?subject=' + subj;
+    $('back').setAttribute('aria-label', 'Back to 10th Class Smart Syllabus');
+    $('back').querySelector('.lbl').textContent = 'Class 10';
+    fetch('/smart-syllabus-10/list.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      var d = (list || []).filter(function (x) { return x.file === file; })[0];
+      var t = d ? d.subject + ': ' + (d.kind === 'complete' ? 'Complete book' : d.label + ' (' + d.syl + ')') : file.split('/').pop().replace(/\.pdf$/, '').replace(/-/g, ' ');
+      $('title').textContent = t;
+      $('sub').textContent = 'Class 10 · Smart Syllabus (ALP 2026–27)';
+      document.title = t + ' — Class 10 — COE Sialkot (Boys)';
+      if (d) $('dl').setAttribute('download', 'COE_Class10_' + d.subject.replace(/[^A-Za-z]+/g, '_') + '_' + d.id + '.pdf');
+    }).catch(function () {});
+  } else {
   // title, class and back link from the notes list
   var cls = (file.match(/class-(\d+)/) || [])[1];
   if (cls) $('back').href = '/notes-2026.html?class=' + cls;
@@ -121,6 +136,7 @@ body.toc-closed .view{left:0}
     $('sub').textContent = (d ? 'Class ' + d.cls + ' · ' : '') + 'Notes & expected questions';
     document.title = t + (d ? ' — Class ' + d.cls : '') + ' — COE Sialkot (Boys)';
   }).catch(function () {});
+  }
 
   // count this as a page view on the website's Live numbers
   try { navigator.sendBeacon('/api/stats/hit', new Blob([JSON.stringify({ k: 'view' })], { type: 'application/json' })); } catch (e) {}

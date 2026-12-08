@@ -12,6 +12,8 @@ import LiveStats from '@/components/site/LiveStats';
 // The header menu, quick buttons and footer are shared: src/components/site/
 
 const SLIDES = [
+  { id: 'class10', photo: '/home/photos/class10-sound.webp', caption: '10th Class Smart Syllabus', href: '/smart-syllabus-10.html',
+    pic: { kind: 'img', src: '/home/home-class10.webp', alt: 'The 10th Class Smart Syllabus page with complete books and chapter tests for every subject' } },
   { id: 'online', photo: '/home/photos/classroom-english.webp', caption: 'Online Tests 2026', href: '/online-tests-2026.html',
     pic: { kind: 'img', src: '/home/home-test.webp', alt: 'A question from a Class 6 General Science online test with a 15-second timer' } },
   { id: 'practice', photo: '/home/photos/library-2.webp', caption: 'Practise any chapter', href: '/practice-tests-2026.html',
@@ -25,6 +27,7 @@ const SLIDES = [
 ];
 
 const NEWS_DEFAULT = [
+  { id: 'd0', title: 'New: 10th Class Smart Syllabus (ALP 2026–27), 175 tests and papers in 9 subjects' },
   { id: 'd1', title: 'Practice tests for Classes 6, 7 and 8 are open any time' },
   { id: 'd2', title: 'Online Tests 2026: ask your class teacher for the password' },
   { id: 'd3', title: 'Result cards are saved in the school record after every online test' },
@@ -39,6 +42,7 @@ const STUDENT_MAIN = [
     text: 'The real chapter tests. They open on the dates your teacher announces, need a camera, allow one attempt, and your result card is saved.' },
 ];
 const STUDENT_MORE = [
+  { href: '/smart-syllabus-10.html', title: '10th Class Smart Syllabus', text: 'ALP 2026–27 tests and papers, 9 subjects' },
   { href: '/student-resources', title: 'Student resources', text: 'Notes, past papers and date sheets' },
   { href: '/notice-board',      title: 'Notice board',      text: 'Announcements from the school office' },
   { href: '/practice-tests',    title: 'Quizzes',           text: 'Flashcards, matching and quick quizzes' },
@@ -86,7 +90,7 @@ const CLASSES = [
   { n: 7, photo: '/home/photos/classroom-english.webp', sections: 6, href: '/practice-tests-2026.html?class=7', note: 'Online and practice tests in 9 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography'] },
   { n: 8, photo: '/home/photos/class8-biology.webp', sections: 7, href: '/practice-tests-2026.html?class=8', note: 'Online and practice tests in 10 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography', 'Fine Arts'] },
   { n: 9, photo: '/home/photos/assembly-rows.webp', sections: 6, href: '/student-resources', note: 'Notes, past papers and date sheets', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'] },
-  { n: 10, photo: '/home/photos/class10-sound.webp', sections: 6, href: '/student-resources', note: 'Notes, past papers and date sheets', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'] },
+  { n: 10, photo: '/home/photos/class10-sound.webp', sections: 6, href: '/smart-syllabus-10.html', note: 'Smart Syllabus (ALP 2026–27): 175 tests and papers', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'] },
 ];
 
 // ── "At a Glance": real figures from the school database (November 2026) ──
@@ -362,6 +366,7 @@ export default function HomePage() {
               <span className="ix-sia">SIALKOT</span>
             </h1>
             <span className="ix-ur" lang="ur" dir="rtl">سینٹر آف ایکسیلینس سیالکوٹ (بوائز)</span>
+            <a href="/smart-syllabus-10.html" className="ix-new"><em>New</em><span>10th Class Smart Syllabus <small>(ALP 2026–27)</small></span><b aria-hidden="true">→</b></a>
           </div>
           <div className="ix-polas">
             {SLIDES.map((s, i) => (
@@ -663,6 +668,13 @@ const CSS = `
 .ix-coe{display:block;font-size:clamp(84px,13vw,200px);color:var(--royal);-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 10px 40px rgba(0,0,0,.35)}
 .ix-sia{display:block;font-size:clamp(54px,8.2vw,128px);color:var(--gold);-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 10px 40px rgba(0,0,0,.35)}
 .ix-ur{display:block;margin-top:14px;font-family:COEUrdu,'Noto Nastaliq Urdu',serif;font-size:clamp(18px,1.8vw,26px);line-height:2;color:var(--gold2);text-align:left}
+.hp .ix-new{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 18px 10px 10px;border-radius:999px;background:#B3202A;color:#fff;text-decoration:none;font:700 clamp(16px,1.5vw,21px)/1.15 'Josefin Sans',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:ixFlash 1.4s ease-in-out infinite}
+.ix-new em{font-style:normal;font:800 13px/1 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--gold2);color:var(--deep);border-radius:999px;padding:6px 10px}
+.ix-new small{font-size:.8em;color:var(--gold2)}
+.ix-new b{font-size:1.2em;transition:transform .2s}
+.hp .ix-new:hover{background:#8E1820}.hp .ix-new:hover b{transform:translateX(4px)}
+@keyframes ixFlash{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 rgba(246,199,102,.9);filter:none}50%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 12px rgba(246,199,102,0);filter:brightness(1.2)}}
+@media (prefers-reduced-motion:reduce){.hp .ix-new{animation:none}}
 .ix-polas{position:relative;height:100%;max-height:480px}
 .ix-pola-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateX(40px) rotate(8deg);transition:opacity .8s ease,transform .8s ease,visibility 0s linear .8s}
 .ix-pola-wrap.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease,transform .8s ease}
