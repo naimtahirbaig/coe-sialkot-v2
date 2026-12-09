@@ -71,7 +71,7 @@ export default function PracticeTestsPage() {
             <p className="ip-lede">Every chapter of every subject for Classes 6, 7 and 8, with the same questions and timer as the online tests.</p>
             <p>No camera, nothing saved. Practise as many times as you like.</p>
           </div>
-          <a className="ip-btn" href="/practice-tests-2026.html">Start practising</a>
+          <a className="ip-btn" href="/practice-tests-2026">Start practising</a>
         </div>
       </section>
       <hr className="ip-rule" />

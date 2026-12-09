@@ -12,13 +12,13 @@ import LiveStats from '@/components/site/LiveStats';
 // The header menu, quick buttons and footer are shared: src/components/site/
 
 const SLIDES = [
-  { id: 'class10', photo: '/home/photos/class10-sound.webp', caption: '10th Class Smart Syllabus', href: '/smart-syllabus-10.html',
+  { id: 'class10', photo: '/home/photos/class10-sound.webp', caption: '10th Class Smart Syllabus', href: '/smart-syllabus-10',
     pic: { kind: 'img', src: '/home/home-class10.webp', alt: 'The 10th Class Smart Syllabus page with complete books and chapter tests for every subject' } },
-  { id: 'online', photo: '/home/photos/classroom-english.webp', caption: 'Online Tests 2026', href: '/online-tests-2026.html',
+  { id: 'online', photo: '/home/photos/classroom-english.webp', caption: 'Online Tests 2026', href: '/online-tests-2026',
     pic: { kind: 'img', src: '/home/home-test.webp', alt: 'A question from a Class 6 General Science online test with a 15-second timer' } },
-  { id: 'practice', photo: '/home/photos/library-2.webp', caption: 'Practise any chapter', href: '/practice-tests-2026.html',
+  { id: 'practice', photo: '/home/photos/library-2.webp', caption: 'Practise any chapter', href: '/practice-tests-2026',
     pic: { kind: 'img', src: '/home/home-practice.webp', alt: 'The Practice Tests page with class and subject filters' } },
-  { id: 'result', photo: '/home/photos/exam-hall.webp', caption: 'A result card for every test', href: '/online-tests-2026.html',
+  { id: 'result', photo: '/home/photos/exam-hall.webp', caption: 'A result card for every test', href: '/online-tests-2026',
     pic: { kind: 'img', src: '/home/home-result.webp', alt: 'A student result card: 9 out of 10 in General Science, Class 6' } },
   { id: 'notes', photo: '/home/photos/library-1.webp', caption: 'Notes, papers & date sheets', href: '/student-resources',
     pic: { kind: 'books' } },
@@ -36,13 +36,13 @@ const NEWS_DEFAULT = [
 const SLIDE_MS = 6500;
 
 const STUDENT_MAIN = [
-  { href: '/practice-tests-2026.html', title: 'Practice tests', note: 'Open any time', tone: 'gold', cta: 'Start practising',
+  { href: '/practice-tests-2026', title: 'Practice tests', note: 'Open any time', tone: 'gold', cta: 'Start practising',
     text: 'Chapter-wise MCQs for Classes 6, 7 and 8 in every subject. No camera, nothing is saved, and the questions change each time you practise.' },
-  { href: '/online-tests-2026.html', title: 'Online Tests 2026', note: 'Password from your teacher', tone: 'green', cta: 'Go to Online Tests',
+  { href: '/online-tests-2026', title: 'Online Tests 2026', note: 'Password from your teacher', tone: 'green', cta: 'Go to Online Tests',
     text: 'The real chapter tests. They open on the dates your teacher announces, need a camera, allow one attempt, and your result card is saved.' },
 ];
 const STUDENT_MORE = [
-  { href: '/smart-syllabus-10.html', title: '10th Class Smart Syllabus', text: 'ALP 2026–27 tests and papers, 9 subjects' },
+  { href: '/smart-syllabus-10', title: '10th Class Smart Syllabus', text: 'ALP 2026–27 tests and papers, 9 subjects' },
   { href: '/student-resources', title: 'Student resources', text: 'Notes, past papers and date sheets' },
   { href: '/notice-board',      title: 'Notice board',      text: 'Announcements from the school office' },
   { href: '/practice-tests',    title: 'Quizzes',           text: 'Flashcards, matching and quick quizzes' },
@@ -66,13 +66,13 @@ const AUTHORITIES = [
 const WHY = [
   { id: 'tests', tab: 'Chapter-wise Online Tests', bg: '#7A5410', bg2: '#C98612', h: '#FFFFFF', title: 'Chapter-wise Online Tests', label: 'ONLINE TESTS', icon: 'check',
     text: 'Every chapter of every subject for Classes 6, 7 and 8 has its own timed MCQ test, given up to five times in the year. Students take them on any phone or computer, and teachers set the dates.',
-    href: '/online-tests-2026.html', pic: { kind: 'img', src: '/home/home-test.webp', alt: 'An online test question with a 15-second timer' } },
+    href: '/online-tests-2026', pic: { kind: 'img', src: '/home/home-test.webp', alt: 'An online test question with a 15-second timer' } },
   { id: 'practice', tab: 'Practise Any Time', bg: '#0C0C3C', bg2: '#1F2A86', title: 'Practise Any Time', label: 'PRACTICE', icon: 'pencil',
     text: 'The same questions and timer as the real tests, open day and night. No camera and nothing saved, so students can practise each chapter until they are ready.',
-    href: '/practice-tests-2026.html', pic: { kind: 'img', src: '/home/home-practice.webp', alt: 'The Practice Tests page' } },
+    href: '/practice-tests-2026', pic: { kind: 'img', src: '/home/home-practice.webp', alt: 'The Practice Tests page' } },
   { id: 'cards', tab: 'A Result Card for Every Test', bg: '#123F4A', bg2: '#2C7A8A', title: 'A Result Card for Every Test', label: 'RESULT CARDS', icon: 'card',
     text: 'Marks, percentage, grade and a question-by-question answer key, saved in the school record and ready to print. Parents see exactly where their son needs help.',
-    href: '/online-tests-2026.html', pic: { kind: 'img', src: '/home/home-result.webp', alt: 'A student result card' } },
+    href: '/online-tests-2026', pic: { kind: 'img', src: '/home/home-result.webp', alt: 'A student result card' } },
   { id: 'bank', tab: 'Question Bank', bg: '#4A1424', bg2: '#8E2638', title: 'A Question Bank of 18,576 Questions', label: 'QUESTION BANK', icon: 'bank',
     text: 'Teachers add questions chapter by chapter. Class tests and term papers are made from the bank in minutes, with no question repeated between versions.',
     href: '/question-bank', pic: { kind: 'paperdraw' } },
@@ -86,11 +86,11 @@ const WHY = [
 
 // ── "Learning at" columns ──
 const CLASSES = [
-  { n: 6, photo: '/home/photos/class6-science.webp', sections: 6, href: '/practice-tests-2026.html?class=6', note: 'Online and practice tests in 9 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography'] },
-  { n: 7, photo: '/home/photos/classroom-english.webp', sections: 6, href: '/practice-tests-2026.html?class=7', note: 'Online and practice tests in 9 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography'] },
-  { n: 8, photo: '/home/photos/class8-biology.webp', sections: 7, href: '/practice-tests-2026.html?class=8', note: 'Online and practice tests in 10 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography', 'Fine Arts'] },
+  { n: 6, photo: '/home/photos/class6-science.webp', sections: 6, href: '/practice-tests-2026?class=6', note: 'Online and practice tests in 9 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography'] },
+  { n: 7, photo: '/home/photos/classroom-english.webp', sections: 6, href: '/practice-tests-2026?class=7', note: 'Online and practice tests in 9 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography'] },
+  { n: 8, photo: '/home/photos/class8-biology.webp', sections: 7, href: '/practice-tests-2026?class=8', note: 'Online and practice tests in 10 subjects', subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Computer Science', 'Islamiat', 'Tarjuma-tul-Quran', 'History', 'Geography', 'Fine Arts'] },
   { n: 9, photo: '/home/photos/assembly-rows.webp', sections: 6, href: '/student-resources', note: 'Notes, past papers and date sheets', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'] },
-  { n: 10, photo: '/home/photos/class10-sound.webp', sections: 6, href: '/smart-syllabus-10.html', note: 'Smart Syllabus (ALP 2026–27): 175 tests and papers', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'] },
+  { n: 10, photo: '/home/photos/class10-sound.webp', sections: 6, href: '/smart-syllabus-10', note: 'Smart Syllabus (ALP 2026–27): 175 tests and papers', subjects: ['Physics', 'Chemistry', 'Biology', 'Mathematics', 'Computer', 'English', 'Urdu', 'Islamiat', 'Pakistan Studies'] },
 ];
 
 // ── "At a Glance": real figures from the school database (November 2026) ──
@@ -104,8 +104,8 @@ const GLANCE = [
 ];
 
 const ACTIONS = [
-  { href: '/practice-tests-2026.html', label: 'Practise', icon: 'pencil' },
-  { href: '/online-tests-2026.html',   label: 'Online Tests', icon: 'check' },
+  { href: '/practice-tests-2026', label: 'Practise', icon: 'pencil' },
+  { href: '/online-tests-2026',   label: 'Online Tests', icon: 'check' },
   { href: '/notice-board',             label: 'Notices', icon: 'bell' },
 ];
 
@@ -366,7 +366,7 @@ export default function HomePage() {
               <span className="ix-sia">SIALKOT</span>
             </h1>
             <span className="ix-ur" lang="ur" dir="rtl">سینٹر آف ایکسیلینس سیالکوٹ (بوائز)</span>
-            <a href="/smart-syllabus-10.html" className="ix-new"><em>New</em><span>10th Class Smart Syllabus <small>(ALP 2026–27)</small></span><b aria-hidden="true">→</b></a>
+            <a href="/smart-syllabus-10" className="ix-new"><em>New</em><span>10th Class Smart Syllabus <small>(ALP 2026–27)</small></span><b aria-hidden="true">→</b></a>
           </div>
           <div className="ix-polas">
             {SLIDES.map((s, i) => (
@@ -423,9 +423,9 @@ export default function HomePage() {
                 {examLeft ? examLeft.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>) : <div className="wide"><b>On now</b><span>Check today's paper</span></div>}
               </div>
               <div className="ex-acts">
-                <a href="/mid-term-2026-27.html" className="ex-btn gold"><Icon name="cal" />Full date sheet</a>
-                <a href="/mid-term-2026-27.html#syllabus" className="ex-btn">Syllabus</a>
-                <a href="/notes-2026.html" className="ex-btn">Expected questions</a>
+                <a href="/mid-term-2026-27" className="ex-btn gold"><Icon name="cal" />Full date sheet</a>
+                <a href="/mid-term-2026-27#syllabus" className="ex-btn">Syllabus</a>
+                <a href="/notes-2026" className="ex-btn">Expected questions</a>
               </div>
             </div>
             <div className="ex-right">
@@ -453,8 +453,8 @@ export default function HomePage() {
             <div className="nb-copy">
               <p>Expected questions for the Mid-Term in the PECTAA paper style, for every subject of Classes 6, 7 and 8. Chapter-wise MCQs and subjective questions, free to read online or download.</p>
               <div className="nb-cls">
-                {[6, 7, 8].map((c) => <a key={c} href={`/notes-2026.html?class=${c}`}>Class {c} notes</a>)}
-                <a href="/notes-2026.html" className="all">All 51 files</a>
+                {[6, 7, 8].map((c) => <a key={c} href={`/notes-2026?class=${c}`}>Class {c} notes</a>)}
+                <a href="/notes-2026" className="all">All 51 files</a>
               </div>
             </div>
           </div>

@@ -95,7 +95,7 @@ html.locked .gate{background:#150F3F}
 </style>
 </head>
 <body>
-<div class="hub-top ip"><div class="hdr-logos"><img src="/ld-naim.webp" alt="Dr Naim Tahir Baig — COE Sialkot (Boys)"><img src="/ld-punjab.webp" alt="Government of the Punjab"><img src="/ld-pectaa.webp" alt="PECTAA"><img src="/ld-daanish.webp" alt="Punjab Daanish Schools &amp; Centres of Excellence Authority"></div><a href="/practice-tests-2026.html" class="ip-btn">Practise first</a></div>
+<div class="hub-top ip"><div class="hdr-logos"><img src="/ld-naim.webp" alt="Dr Naim Tahir Baig — COE Sialkot (Boys)"><img src="/ld-punjab.webp" alt="Government of the Punjab"><img src="/ld-pectaa.webp" alt="PECTAA"><img src="/ld-daanish.webp" alt="Punjab Daanish Schools &amp; Centres of Excellence Authority"></div><a href="/practice-tests-2026" class="ip-btn">Practise first</a></div>
 <main><div class="loader" role="status" aria-live="polite">
   <div class="orbit" aria-hidden="true">
     <img src="/ld-naim.webp" alt=""><img src="/ld-punjab.webp" alt=""><img src="/ld-pectaa.webp" alt=""><img src="/ld-daanish.webp" alt="">
@@ -238,11 +238,11 @@ load(0);
 </div>
 <script>
 (function(){
-  var DEST="/online-tests-2026.html",KEY="coeOT",g=document.getElementById("gate"),inp=document.getElementById("gateRoll"),err=document.getElementById("gateErr"),go=document.getElementById("gateGo");
+  var DEST="/online-tests-2026",KEY="coeOT",g=document.getElementById("gate"),inp=document.getElementById("gateRoll"),err=document.getElementById("gateErr"),go=document.getElementById("gateGo");
   var ON_HUB=location.pathname.indexOf("/online-tests-2026")===0;
   function passed(){try{return sessionStorage.getItem(KEY)==="1";}catch(e){return false;}}
   function show(){err.textContent="";inp.value="";g.classList.add("on");setTimeout(function(){inp.focus();},50);}
-  function close(){if(ON_HUB){location.href="/practice-tests-2026.html";return;}g.classList.remove("on");}
+  function close(){if(ON_HUB){location.href="/practice-tests-2026";return;}g.classList.remove("on");}
   if(ON_HUB){document.getElementById("gateNo").textContent="Go to Practice";if(!passed()){document.documentElement.classList.add("locked");show();}}
   else document.querySelectorAll('a[href="'+DEST+'"]').forEach(function(a){a.addEventListener("click",function(e){if(passed())return;e.preventDefault();show();});});
   document.getElementById("gateNo").onclick=close;

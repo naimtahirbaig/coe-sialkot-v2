@@ -98,6 +98,7 @@ main{padding:26px 0 40px}
 .acts a{font-size:14.5px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:8px}
 .acts .dl{background:var(--gold);color:var(--deep)}
 .acts .vw{border:1.5px solid var(--navy);color:var(--navy)}
+.acts .pr{background:#1D6B47;color:#fff}
 .acts a:hover{filter:brightness(1.06)}
 .empty{text-align:center;color:var(--moss);padding:40px 0}
 .nfoot{text-align:center;color:var(--moss);padding:10px 16px 40px;font-size:15px;margin:0}
@@ -138,7 +139,7 @@ main{padding:26px 0 40px}
 </div></div>
 
 <main class="wrap" id="list"><p class="empty">Loading the papers…</p></main>
-<p class="nfoot">PECTAA Smart Syllabus (ALP 2026–27) · Shared by Dr Naim Tahir Baig and the teachers of Centre of Excellence Sialkot (Boys) · <a href="/textbooks-2026.html">Textbooks &amp; model papers</a> · <a href="/notes-2026.html">Notes for Classes 6, 7 and 8</a></p>
+<p class="nfoot">PECTAA Smart Syllabus (ALP 2026–27) · Shared by Dr Naim Tahir Baig and the teachers of Centre of Excellence Sialkot (Boys) · <a href="/textbooks-2026">Textbooks &amp; model papers</a> · <a href="/notes-2026">Notes for Classes 6, 7 and 8</a></p>
 
 <script>
 (function(){
@@ -149,13 +150,15 @@ try{var u=new URLSearchParams(location.search);if(u.get("subject"))F.s=u.get("su
 var items=[],subjects=[];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var RTL=/[؀-ۿ]/;
-function reader(d){return "/reader.html?f="+encodeURIComponent(d.file);}
+function reader(d){return "/reader?f="+encodeURIComponent(d.file);}
 function dlName(d){return "COE_Class10_"+d.subject.replace(/[^A-Za-z]+/g,"_")+"_"+d.id+".pdf";}
 function acts(d){
   var a=el("div","acts");
   var dl=el("a","dl","Download");dl.href=d.file;dl.setAttribute("download",dlName(d));
   var v=el("a","vw","Read online");v.href=reader(d);
-  a.appendChild(dl);a.appendChild(v);return a;
+  a.appendChild(dl);a.appendChild(v);
+  if(d.kind!=="complete"){var pr=el("a","pr","Practise MCQs");pr.href="/p/online-tests-2026-class-10-smart-syllabus-"+d.slug+"-"+d.id;a.appendChild(pr);}
+  return a;
 }
 function meta(d){return (d.marks?d.marks+" marks · ":"")+d.pages+(d.pages>1?" pages":" page")+" · "+d.mb+" MB";}
 function setUrl(){try{var p=new URLSearchParams();if(F.s!=="all")p.set("subject",F.s);if(F.t!=="all")p.set("type",F.t);history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:""));}catch(e){}}
@@ -180,7 +183,7 @@ function draw(){
     mine.forEach(function(d){
       shown++;
       if(d.kind==="complete"){
-        var bk=el("article","book");var im=el("img");im.src=d.cover;im.alt="";im.loading="lazy";im.onclick=function(){location.href=reader(d);};
+        var bk=el("article","book");var im=el("img");im.src=d.cover.replace("/covers/","/covers-hd/");im.alt="";im.loading="lazy";im.onclick=function(){location.href=reader(d);};
         var info=el("div");var b=el("b");b.appendChild(el("span","tag complete",TAG.complete));b.appendChild(document.createTextNode(s.name+": every test in one book"));
         info.appendChild(b);info.appendChild(el("div","meta",meta(d)+" · all chapter tests, half/full-book and term papers together"));
         bk.appendChild(im);bk.appendChild(info);bk.appendChild(acts(d));sec.appendChild(bk);return;
@@ -213,7 +216,7 @@ function run(){clearInterval(timer);if(!paused&&!still)timer=setInterval(functio
 function buildShow(){
   var show=document.getElementById("show");
   items.filter(function(i){return i.kind==="complete";}).forEach(function(i){var a=el("a");a.href=reader(i);a.dataset.subj=i.subject;
-    var im=el("img");im.src=i.cover;im.alt="Complete book: "+i.subject+", Class 10";a.appendChild(im);show.insertBefore(a,show.firstChild);cards.push(a);});
+    var im=el("img");im.src=i.cover.replace("/covers/","/covers-hd/");im.alt="Complete book: "+i.subject+", Class 10";a.appendChild(im);show.insertBefore(a,show.firstChild);cards.push(a);});
   cards.reverse();place();run();
   document.getElementById("prev").onclick=function(){go(-1);run();};
   document.getElementById("next").onclick=function(){go(1);run();};

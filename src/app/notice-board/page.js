@@ -60,9 +60,9 @@ export default function NoticeBoardPage() {
         <h2>Upcoming examination</h2>
         <p className="ip-lede">Mid-Term School Based Assessment 2026-27 for Classes 6, 7 and 8 starts on Monday 7 December 2026.</p>
         <div className="ip-btnrow">
-          <a className="ip-btn" href="/mid-term-2026-27.html">Date sheet</a>
-          <a className="ip-btn navy" href="/mid-term-2026-27.html#syllabus">Syllabus</a>
-          <a className="ip-btn line" href="/notes-2026.html">Notes &amp; expected questions</a>
+          <a className="ip-btn" href="/mid-term-2026-27">Date sheet</a>
+          <a className="ip-btn navy" href="/mid-term-2026-27#syllabus">Syllabus</a>
+          <a className="ip-btn line" href="/notes-2026">Notes &amp; expected questions</a>
         </div>
       </section>
     </InnerPage>

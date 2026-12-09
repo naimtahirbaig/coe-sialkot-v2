@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const notFound = () => new Response("<!doctype html><meta charset=utf-8><title>Practice test not found</title><body style='font-family:sans-serif;padding:40px'><h2>Practice test not found</h2><p>Please open it from the <a href='/practice-tests-2026.html'>practice tests page</a>.</p>", {
+const notFound = () => new Response("<!doctype html><meta charset=utf-8><title>Practice test not found</title><body style='font-family:sans-serif;padding:40px'><h2>Practice test not found</h2><p>Please open it from the <a href='/practice-tests-2026'>practice tests page</a>.</p>", {
   status: 404, headers: { "Content-Type": "text/html; charset=utf-8" },
 });
 

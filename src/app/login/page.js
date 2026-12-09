@@ -114,7 +114,7 @@ export default function LoginPage() {
           </button>
         </form>
       </div>
-      <p className="ip-note">Students taking an online test do not need to sign in. Open the test link your teacher shared, or go to <a href="/online-tests-2026.html">Online Tests 2026</a>.</p>
+      <p className="ip-note">Students taking an online test do not need to sign in. Open the test link your teacher shared, or go to <a href="/online-tests-2026">Online Tests 2026</a>.</p>
     </InnerPage>
   )
 }

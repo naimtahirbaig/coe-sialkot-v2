@@ -131,9 +131,9 @@ main h2:first-child{margin-top:0}
     // ── model papers ──
     var papers = (D.papers[cls] || []).filter(function (p) { return match(p[0] + ' ' + p[1]); });
     h += '<h2>Model papers &amp; smart syllabus, Class ' + cls + '</h2>';
-    var own = '<article class="paper own"><b>Notes &amp; expected questions</b><p>Chapter-wise MCQs and subjective questions in the PECTAA paper style, every subject.</p><div class="acts"><a class="btn" href="/notes-2026.html?class=' + cls + '">Open Class ' + cls + ' notes</a></div></article>' +
-      '<article class="paper own"><b>Mid-Term date sheet &amp; syllabus</b><p>Papers from Monday 7 to Friday 18 December 2026.</p><div class="acts"><a class="btn" href="/mid-term-2026-27.html#syllabus">See the syllabus</a></div></article>' +
-      '<article class="paper own"><b>Practice tests</b><p>Every chapter, with the same timer as the real online tests.</p><div class="acts"><a class="btn" href="/practice-tests-2026.html?class=' + cls + '">Start practising</a></div></article>';
+    var own = '<article class="paper own"><b>Notes &amp; expected questions</b><p>Chapter-wise MCQs and subjective questions in the PECTAA paper style, every subject.</p><div class="acts"><a class="btn" href="/notes-2026?class=' + cls + '">Open Class ' + cls + ' notes</a></div></article>' +
+      '<article class="paper own"><b>Mid-Term date sheet &amp; syllabus</b><p>Papers from Monday 7 to Friday 18 December 2026.</p><div class="acts"><a class="btn" href="/mid-term-2026-27#syllabus">See the syllabus</a></div></article>' +
+      '<article class="paper own"><b>Practice tests</b><p>Every chapter, with the same timer as the real online tests.</p><div class="acts"><a class="btn" href="/practice-tests-2026?class=' + cls + '">Start practising</a></div></article>';
     var paperCard = function (p) {
       return '<article class="paper"><b>' + esc(p[0]) + '</b><p>' + esc(p[1]) + '</p><div class="acts"><a class="btn" href="' + p[2] + '" target="_blank" rel="noopener">Read online</a><a class="btn dl" href="' + p[2] + '" target="_blank" rel="noopener" download>Download PDF</a></div></article>';
     };

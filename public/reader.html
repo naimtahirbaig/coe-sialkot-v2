@@ -84,7 +84,7 @@ body.toc-closed .view{left:0}
 <body>
 <header class="bar">
   <a class="home" href="/" aria-label="Centre of Excellence Sialkot (Boys), home"><img src="/logo.png" alt=""></a>
-  <a class="ib" id="back" href="/notes-2026.html" aria-label="Back to notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl hide-s">Notes</span></a>
+  <a class="ib" id="back" href="/notes-2026" aria-label="Back to notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><span class="lbl hide-s">Notes</span></a>
   <button class="ib" id="tocBtn" type="button" aria-controls="side" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Contents</span></button>
   <div class="ttl"><b id="title">Loading…</b><span id="sub"></span></div>
   <div class="pg"><input id="pageIn" inputmode="numeric" aria-label="Page number" value="1"><span>/ <span id="pageCount">…</span></span></div>
@@ -105,7 +105,7 @@ body.toc-closed .view{left:0}
   // only the school's own files can be opened here
   if (!/^\/(notes|smart-syllabus-10|sba-2026-27|lesson-plans|timetables)\/[\w\-./]+\.pdf$/i.test(file) || file.indexOf('..') >= 0) {
     $('title').textContent = 'File not found';
-    pagesEl.innerHTML = '<div class="msg"><b>This file cannot be opened</b>Open a book from the <a href="/notes-2026.html">Notes &amp; expected questions</a> page.</div>';
+    pagesEl.innerHTML = '<div class="msg"><b>This file cannot be opened</b>Open a book from the <a href="/notes-2026">Notes &amp; expected questions</a> page.</div>';
     $('toc').innerHTML = ''; return;
   }
   $('dl').href = file;
@@ -114,7 +114,7 @@ body.toc-closed .view{left:0}
   // 10th Class Smart Syllabus papers: title and back link from its own list
   if (file.indexOf('/smart-syllabus-10/') === 0) {
     var subj = file.split('/')[2];
-    $('back').href = '/smart-syllabus-10.html?subject=' + subj;
+    $('back').href = '/smart-syllabus-10?subject=' + subj;
     $('back').setAttribute('aria-label', 'Back to 10th Class Smart Syllabus');
     $('back').querySelector('.lbl').textContent = 'Class 10';
     fetch('/smart-syllabus-10/list.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
@@ -128,7 +128,7 @@ body.toc-closed .view{left:0}
   } else {
   // title, class and back link from the notes list
   var cls = (file.match(/class-(\d+)/) || [])[1];
-  if (cls) $('back').href = '/notes-2026.html?class=' + cls;
+  if (cls) $('back').href = '/notes-2026?class=' + cls;
   fetch('/notes/notes.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
     var d = (list || []).filter(function (x) { return x.file === file; })[0];
     var t = d ? d.subject + ': ' + d.label : file.split('/').pop().replace(/\.pdf$/, '').replace(/-/g, ' ');

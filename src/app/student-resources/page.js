@@ -135,9 +135,9 @@ export default function StudentResourcesPage() {
       <section id="more">
         <h2>More for students</h2>
         <div className="ip-btnrow">
-          <a className="ip-btn" href="/notes-2026.html">Notes &amp; expected questions</a>
-          <a className="ip-btn navy" href="/practice-tests-2026.html">Practice tests</a>
-          <a className="ip-btn line" href="/mid-term-2026-27.html">Mid-Term date sheet</a>
+          <a className="ip-btn" href="/notes-2026">Notes &amp; expected questions</a>
+          <a className="ip-btn navy" href="/practice-tests-2026">Practice tests</a>
+          <a className="ip-btn line" href="/mid-term-2026-27">Mid-Term date sheet</a>
         </div>
       </section>
     </InnerPage>

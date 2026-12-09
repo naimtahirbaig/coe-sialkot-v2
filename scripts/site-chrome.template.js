@@ -43,12 +43,12 @@
     '<header class="sc-head">' +
       '<a href="/" class="sc-badge" aria-label="Centre of Excellence Sialkot (Boys), home"><img src="/logo.png" alt="" width="150" height="150"></a>' +
       '<div class="sc-rows"><div class="sc-util"><span class="sc-name">Centre of Excellence Sialkot <b>(Boys)</b></span><nav aria-label="Quick links">' +
-        '<a href="/smart-syllabus-10.html" class="sc-new"><em>New</em>Class 10 Smart Syllabus</a><a href="/notes-2026.html">Notes &amp; expected questions</a><a href="/mid-term-2026-27.html" class="sc-hot">Mid-Term date sheet</a><a href="/notice-board">Notice board</a>' +
+        '<a href="/smart-syllabus-10" class="sc-new"><em>New</em>Class 10 Smart Syllabus</a><a href="/notes-2026">Notes &amp; expected questions</a><a href="/mid-term-2026-27" class="sc-hot">Mid-Term date sheet</a><a href="/notice-board">Notice board</a>' +
         '<a href="/login" class="sc-sign">' + icon('user') + 'Sign in</a></nav></div>' +
-        '<nav class="sc-nav" aria-label="Main">' + nav + '<a href="/practice-tests-2026.html" class="sc-cta">Start practising</a></nav></div>' +
+        '<nav class="sc-nav" aria-label="Main">' + nav + '<a href="/practice-tests-2026" class="sc-cta">Start practising</a></nav></div>' +
       '<button type="button" class="sc-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' + panels +
     '</header>' +
-    '<div class="sc-mob" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sc-mob-top"><img src="/logo.png" alt="" width="54" height="54"><button type="button" aria-label="Close menu">×</button></div><a href="/smart-syllabus-10.html" class="sc-mob-new"><em>New</em>10th Class Smart Syllabus (ALP 2026–27)</a>' + mob + '<a href="/login" class="sc-mob-sign">Sign in</a></div>' +
+    '<div class="sc-mob" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="sc-mob-top"><img src="/logo.png" alt="" width="54" height="54"><button type="button" aria-label="Close menu">×</button></div><a href="/smart-syllabus-10" class="sc-mob-new"><em>New</em>10th Class Smart Syllabus (ALP 2026–27)</a>' + mob + '<a href="/login" class="sc-mob-sign">Sign in</a></div>' +
     '<nav class="sc-quick" aria-label="Quick access">' + D.QUICK.map(function (q) { return '<a href="' + q.href + '">' + icon(q.icon) + '<span>' + esc(q.label) + '</span></a>'; }).join('') + '</nav>' +
     '<div class="sc-spacer" aria-hidden="true"></div></div>';
 

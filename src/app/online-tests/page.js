@@ -57,7 +57,7 @@ export default function OnlineTestsPage() {
   return (
     <InnerPage section="students" title="September" light="MCQ Tests" short photo="/home/photos/classroom-english.webp" crumb="MCQ Tests, September 2026"
       lede="The September 2026 MCQ tests. Choose your class, then your subject; no sign-in is needed.">
-      <div className="ip-box ot-note">The new chapter-wise tests for 2026 are on <a href="/online-tests-2026.html">Online Tests 2026</a>, and you can practise them on <a href="/practice-tests-2026.html">Practice Tests</a>.</div>
+      <div className="ip-box ot-note">The new chapter-wise tests for 2026 are on <a href="/online-tests-2026">Online Tests 2026</a>, and you can practise them on <a href="/practice-tests-2026">Practice Tests</a>.</div>
       <div className="ip-seg" role="group" aria-label="Class">
         {CLASS_TABS.map((c) => (
           <button key={c.level} type="button" aria-pressed={c.level === activeClass} onClick={() => setActiveClass(c.level)}>
