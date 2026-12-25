@@ -303,6 +303,18 @@ function winterDays(today) {
   return WINTER.slice(i < 0 ? -7 : Math.min(i, WINTER.length - 7)).slice(0, 7);
 }
 
+// ticks every second on its own, so the rest of the home page is not redrawn
+function VacationClock() {
+  const [left, setLeft] = useState(null);
+  useEffect(() => {
+    const end = new Date(SCHOOL_OPENS).getTime();
+    const t = () => setLeft(Math.max(0, Math.floor((end - Date.now()) / 1000)));
+    t(); const id = setInterval(t, 1000); return () => clearInterval(id);
+  }, []);
+  const v = left === null ? ['–', '–', '–', '–'] : [Math.floor(left / 86400), Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60), left % 60];
+  return ['days', 'hours', 'minutes', 'seconds'].map((l, i) => <div key={l}><b>{v[i]}</b><span>{l}</span></div>);
+}
+
 export default function HomePage() {
   const [open, setOpen] = useState(-1);          // which menu panel is open (desktop)
   const [mob, setMob] = useState(false);         // phone menu
@@ -317,7 +329,7 @@ export default function HomePage() {
   const [lb, setLb] = useState(null);          // event picture opened full size
   const lfRef = useRef(null);
   const [covers, setCovers] = useState([]);   // notes covers for the rotating belt
-  const [examLeft, setExamLeft] = useState([['–', 'days'], ['–', 'hours'], ['–', 'minutes']]); // time left in the winter vacations
+  const [examLeft, setExamLeft] = useState(true); // false once the winter vacations are over
   const [todayPk, setTodayPk] = useState('');
   useEffect(() => {
     fetch('/notes/notes.json').then((r) => r.json()).then((d) => setCovers(d.filter((n) => n.kind === 'mcqs'))).catch(() => {});
@@ -325,7 +337,7 @@ export default function HomePage() {
     const t = () => {
       const ms = start - Date.now();
       setTodayPk(new Date().toLocaleString('en-CA', { timeZone: 'Asia/Karachi' }).slice(0, 10));
-      setExamLeft(ms > 0 ? [[Math.floor(ms / 864e5), 'days'], [Math.floor((ms % 864e5) / 36e5), 'hours'], [Math.floor((ms % 36e5) / 6e4), 'minutes']] : null);
+      setExamLeft(ms > 0);
     };
     t(); const id = setInterval(t, 30000); return () => clearInterval(id);
   }, []);
@@ -445,7 +457,7 @@ export default function HomePage() {
               <p className="ex-ur" lang="ur" dir="rtl">سردیوں کی چھٹیوں کا کام</p>
               <p className="ex-until">{examLeft ? 'Time left in the vacations' : ''}</p>
               <div className="ex-count" aria-live="off">
-                {examLeft ? examLeft.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>) : <div className="wide"><b>School is open</b><span>Give your homework to your subject teachers</span></div>}
+                {examLeft ? <VacationClock /> : <div className="wide"><b>School is open</b><span>Give your homework to your subject teachers</span></div>}
               </div>
               <div className="ex-acts">
                 <a href="/winter-homework-2026" className="ex-btn gold"><Icon name="book" />Get the homework</a>
@@ -1027,7 +1039,8 @@ const CSS = `
 .ex-left p{color:#D9D8EE;font-size:19px;margin:0}
 .ex-count{display:flex;gap:12px;margin:28px 0}
 .ex-count div{min-width:100px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 10px}
-.ex-count b{display:block;font:700 44px/1.05 'Josefin Sans',sans-serif;color:var(--gold2)}
+@media (max-width:360px){.ex-count span{font-size:12px !important}.ex-count{gap:8px !important}}
+.ex-count b{font-variant-numeric:tabular-nums;display:block;font:700 44px/1.05 'Josefin Sans',sans-serif;color:var(--gold2)}
 .ex-count span{font-size:14px;color:#D9D8EE}
 .ex-count .wide{text-align:left;padding:12px 18px}
 .ex-acts{display:flex;gap:10px;flex-wrap:wrap}

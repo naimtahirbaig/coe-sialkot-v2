@@ -80,6 +80,7 @@ tr.next td.d::after{content:"Next";display:inline-block;margin-left:8px;backgrou
   .print-all .grade-col{display:table-cell !important}
 }
 .lead-box .left{margin:0 0 8px;font-weight:700;color:var(--navy)}
+.count b{font-variant-numeric:tabular-nums}
 .hws{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .hw{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .hw img{display:block;width:100%;height:230px;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
@@ -95,6 +96,7 @@ tr.next td.d::after{content:"Next";display:inline-block;margin-left:8px;backgrou
 .steps li::before{content:counter(s);grid-row:1/4;width:46px;height:46px;border-radius:12px;background:var(--gold);color:var(--deep);font:700 26px/50px 'Josefin Sans',sans-serif;text-align:center}
 .steps b{font:700 24px/1.2 'Josefin Sans',sans-serif;color:var(--navy)}
 tr.next td.d::after{content:"Today"}
+@media (max-width:360px){.count span{font-size:11.5px}}
 @media (max-width:560px){.count{flex-wrap:nowrap;gap:8px}.count div{flex:1;min-width:0;padding:10px 6px}}
 @media (max-width:900px){.hws{grid-template-columns:1fr}.hw{display:grid;grid-template-columns:130px 1fr}.hw img{height:100%;border-bottom:0;border-right:1px solid var(--line)}.guide{grid-template-columns:1fr}.guide video{max-width:320px;margin:0 auto}}
 </style>
@@ -156,11 +158,11 @@ var END=new Date('2027-01-18T00:00:00+05:00').getTime();
 function tick(){
   var ms=END-Date.now(),c=document.getElementById('count'),l=document.getElementById('left');
   if(ms<=0){l.textContent='The vacations are over. Give your homework to your subject teachers.';c.innerHTML='';}
-  else c.innerHTML=[[Math.floor(ms/864e5),'days'],[Math.floor(ms%864e5/36e5),'hours'],[Math.floor(ms%36e5/6e4),'minutes']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  else c.innerHTML=[[Math.floor(ms/864e5),'days'],[Math.floor(ms%864e5/36e5),'hours'],[Math.floor(ms%36e5/6e4),'minutes'],[Math.floor(ms%6e4/1e3),'seconds']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
   var t=new Date().toLocaleString('en-CA',{timeZone:'Asia/Karachi'}).slice(0,10);
   document.querySelectorAll('#tt tr').forEach(function(r){r.className=r.dataset.d<t?'done':r.dataset.d===t?'next':''});
 }
-tick();setInterval(tick,30000);
+tick();setInterval(tick,1000);
 })();
 </script>
 </body>
