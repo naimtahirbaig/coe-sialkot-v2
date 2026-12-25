@@ -31,7 +31,7 @@ export default function NoticeBoardPage() {
   const toc = [
     { id: 'pinned', label: 'Pinned notices' },
     { id: 'all', label: 'All notices' },
-    { id: 'exams', label: 'Upcoming examination' },
+    { id: 'winter', label: 'Winter vacation homework' },
   ];
 
   return (
@@ -56,13 +56,13 @@ export default function NoticeBoardPage() {
 
       <hr className="ip-rule" />
 
-      <section id="exams">
-        <h2>Upcoming examination</h2>
-        <p className="ip-lede">Mid-Term School Based Assessment 2026-27 for Classes 6, 7 and 8 starts on Monday 7 December 2026.</p>
+      <section id="winter">
+        <h2>Winter vacation homework</h2>
+        <p className="ip-lede">For Classes 6, 7 and 8, from 24 December 2026 to 17 January 2027. Give the work to your subject teachers on Monday 18 January 2027.</p>
         <div className="ip-btnrow">
-          <a className="ip-btn" href="/mid-term-2026-27">Date sheet</a>
-          <a className="ip-btn navy" href="/mid-term-2026-27#syllabus">Syllabus</a>
-          <a className="ip-btn line" href="/notes-2026">Notes &amp; expected questions</a>
+          <a className="ip-btn" href="/winter-homework-2026">Get the homework</a>
+          <a className="ip-btn navy" href="/winter-homework-2026#timetable">Timetable</a>
+          <a className="ip-btn line" href="/winter-homework-2026#guide">Video for parents</a>
         </div>
       </section>
     </InnerPage>

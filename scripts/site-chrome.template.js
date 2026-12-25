@@ -43,7 +43,7 @@
     '<header class="sc-head">' +
       '<a href="/" class="sc-badge" aria-label="Centre of Excellence Sialkot (Boys), home"><img src="/logo.png" alt="" width="150" height="150"></a>' +
       '<div class="sc-rows"><div class="sc-util"><span class="sc-name">Centre of Excellence Sialkot <b>(Boys)</b></span><nav aria-label="Quick links">' +
-        '<a href="/smart-syllabus-10" class="sc-new"><em>New</em>Class 10 Smart Syllabus</a><a href="/notes-2026">Notes &amp; expected questions</a><a href="/mid-term-2026-27" class="sc-hot">Mid-Term date sheet</a><a href="/notice-board">Notice board</a>' +
+        '<a href="/smart-syllabus-10" class="sc-new"><em>New</em>Class 10 Smart Syllabus</a><a href="/notes-2026">Notes &amp; expected questions</a><a href="/winter-homework-2026" class="sc-hot">Winter homework</a><a href="/notice-board">Notice board</a>' +
         '<a href="/login" class="sc-sign">' + icon('user') + 'Sign in</a></nav></div>' +
         '<nav class="sc-nav" aria-label="Main">' + nav + '<a href="/practice-tests-2026" class="sc-cta">Start practising</a></nav></div>' +
       '<button type="button" class="sc-burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' + panels +

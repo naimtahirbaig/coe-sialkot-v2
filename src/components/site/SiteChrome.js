@@ -77,7 +77,7 @@ export default function SiteChrome({ children }) {
               <nav aria-label="Quick links">
                 <a href="/smart-syllabus-10" className="sc-new"><em>New</em>Class 10 Smart Syllabus</a>
                 <a href="/notes-2026">Notes &amp; expected questions</a>
-                <a href="/mid-term-2026-27" className="sc-hot">Mid-Term date sheet</a>
+                <a href="/winter-homework-2026" className="sc-hot">Winter homework</a>
                 <Link href="/notice-board">Notice board</Link>
                 <Link href="/login" className="sc-sign"><Icon name="user" />Sign in</Link>
               </nav>

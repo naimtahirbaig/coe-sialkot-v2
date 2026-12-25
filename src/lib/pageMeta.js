@@ -42,6 +42,8 @@ export const PAGE_META = {
     desc: 'Every chapter test, half-book, full-book and term paper for Class 10 in 9 subjects, PECTAA Smart Syllabus (ALP 2026–27). 175 files to read or download, free.' },
   'mid-term-2026-27': { path: '/mid-term-2026-27', section: 'Notes & Exams', title: 'Mid-Term', light: 'SBA 2026-27', photo: 'exam-hall',
     desc: 'Date sheet and syllabus for Classes 6, 7 and 8. Papers from Monday 7 to Friday 18 December 2026.' },
+  'winter-homework-2026': { path: '/winter-homework-2026', section: 'Students', title: 'Winter Vacation', light: 'Homework', photo: 'library-1',
+    desc: 'Homework files, day-by-day timetable and a video for parents. Classes 6, 7 and 8, 24 December 2026 to 17 January 2027.' },
   'case-register': { path: '/case-register', section: 'Teachers', title: 'UMC Case', light: 'Register', photo: 'assembly-staff',
     desc: 'Report, review and decide unfair-means cases from the examination hall. Staff sign-in required.' },
   invigilator: { path: '/invigilator', section: 'UMC Case Register', title: 'Invigilator', light: 'Sign In', photo: 'exam-hall',

@@ -28,6 +28,7 @@ const SLIDES = [
 ];
 
 const NEWS_DEFAULT = [
+  { id: 'dw', title: 'Winter vacation homework for Classes 6, 7 and 8 is ready to download' },
   { id: 'd0', title: 'New: 10th Class Smart Syllabus (ALP 2026–27), 175 tests and papers in 9 subjects' },
   { id: 'd1', title: 'Practice tests for Classes 6, 7 and 8 are open any time' },
   { id: 'd2', title: 'Online Tests 2026: ask your class teacher for the password' },
@@ -150,20 +151,35 @@ const EVENTS = [
   { src: '/home/photos/event-8.webp', date: '2 Jun 2026', title: 'In the Library', text: 'Class 6 students exploring knowledge in the school library.' },
 ];
 
-// ── Mid-Term SBA 2026-27 date sheet, Classes 6–8 (PECTAA Annex-D) ──
-const EL = 'Art & Drawing / Zarai Taleem / Itlaqi Barqiat / Home Economics / Punjabi / Farsi';
-const DATESHEET = [
-  ['2026-12-07', 'Mon', '7 Dec', 'English', 'Mathematics', 'Science'],
-  ['2026-12-08', 'Tue', '8 Dec', 'Islamiat / Ethics', 'Tarjuma-tul-Quran', EL],
-  ['2026-12-09', 'Wed', '9 Dec', 'History', 'English', 'Tarjuma-tul-Quran'],
-  ['2026-12-10', 'Thu', '10 Dec', EL, 'Geography', 'Urdu'],
-  ['2026-12-11', 'Fri', '11 Dec', 'Urdu', 'Islamiat / Ethics', 'Geography'],
-  ['2026-12-14', 'Mon', '14 Dec', 'Mathematics', 'Science', 'English'],
-  ['2026-12-15', 'Tue', '15 Dec', 'Tarjuma-tul-Quran', 'History', 'Islamiat / Ethics'],
-  ['2026-12-16', 'Wed', '16 Dec', 'Science', 'Urdu', 'Mathematics'],
-  ['2026-12-17', 'Thu', '17 Dec', 'Geography', 'Computer / Arabic', 'History'],
-  ['2026-12-18', 'Fri', '18 Dec', 'Computer / Arabic', EL, 'Computer / Arabic'],
+// ── Winter vacation homework 2026-27, Classes 6–8: day-by-day work (same as page 2 of the homework file) ──
+const WINTER = [
+  ['2026-12-24', 'Thu', '24 Dec', 'English: Learn 1 and Test 1'],
+  ['2026-12-25', 'Fri', '25 Dec', 'History: Learn 1 and Test 1'],
+  ['2026-12-26', 'Sat', '26 Dec', 'Mathematics: Learn 1 and Test 1'],
+  ['2026-12-27', 'Sun', '27 Dec', 'Urdu: Learn 1 and Test 1'],
+  ['2026-12-28', 'Mon', '28 Dec', 'Science: Learn 1 and Test 1'],
+  ['2026-12-29', 'Tue', '29 Dec', 'Islamiat: Learn 1 and Test 1'],
+  ['2026-12-30', 'Wed', '30 Dec', 'Computer Science: Learn 1 and Test 1'],
+  ['2026-12-31', 'Thu', '31 Dec', 'Geography: Learn 1 and Test 1'],
+  ['2027-01-01', 'Fri', '1 Jan', 'Tarjuma-tul-Quran: Learn 1 and Test 1'],
+  ['2027-01-02', 'Sat', '2 Jan', 'English: Learn 2 and Test 2'],
+  ['2027-01-03', 'Sun', '3 Jan', 'History: Learn 2 and Test 2'],
+  ['2027-01-04', 'Mon', '4 Jan', 'Mathematics: Learn 2 and Test 2'],
+  ['2027-01-05', 'Tue', '5 Jan', 'Urdu: Learn 2 and Test 2'],
+  ['2027-01-06', 'Wed', '6 Jan', 'Science: Learn 2 and Test 2'],
+  ['2027-01-07', 'Thu', '7 Jan', 'Islamiat: Learn 2 and Test 2'],
+  ['2027-01-08', 'Fri', '8 Jan', 'Computer Science: Learn 2 and Test 2'],
+  ['2027-01-09', 'Sat', '9 Jan', 'Geography: Learn 2 and Test 2'],
+  ['2027-01-10', 'Sun', '10 Jan', 'Tarjuma-tul-Quran: Learn 2 and Test 2'],
+  ['2027-01-11', 'Mon', '11 Jan', 'English: Learn 3 and Test 3'],
+  ['2027-01-12', 'Tue', '12 Jan', 'Mathematics: Learn 3 and Test 3'],
+  ['2027-01-13', 'Wed', '13 Jan', 'Science: Learn 3 and Test 3'],
+  ['2027-01-14', 'Thu', '14 Jan', 'Urdu: Learn 3 and Test 3; Tarjuma-tul-Quran: Learn 3 and Test 3'],
+  ['2027-01-15', 'Fri', '15 Jan', 'Computer Science: Learn 3 and Test 3; Islamiat: Learn 3 and Test 3'],
+  ['2027-01-16', 'Sat', '16 Jan', 'History: Learn 3 and Test 3; Geography: Learn 3 and Test 3'],
+  ['2027-01-17', 'Sun', '17 Jan', 'Corrections, signatures, pack the bag'],
 ];
+const SCHOOL_OPENS = '2027-01-18T00:00:00+05:00'; // Monday 18 January 2027, Pakistan time
 // ── drawings for the slides that have no screenshot ──
 function BooksDrawing() {
   return (
@@ -281,6 +297,12 @@ function Polaroid({ s, eager }) {
   );
 }
 
+// today and the next days of the homework timetable
+function winterDays(today) {
+  const i = WINTER.findIndex((r) => r[0] >= today);
+  return WINTER.slice(i < 0 ? -7 : Math.min(i, WINTER.length - 7)).slice(0, 7);
+}
+
 export default function HomePage() {
   const [open, setOpen] = useState(-1);          // which menu panel is open (desktop)
   const [mob, setMob] = useState(false);         // phone menu
@@ -294,14 +316,12 @@ export default function HomePage() {
   const [colI, setColI] = useState(0);         // which class column is open
   const [lb, setLb] = useState(null);          // event picture opened full size
   const lfRef = useRef(null);
-  const [exC, setExC] = useState(6);          // date sheet class on the home page
   const [covers, setCovers] = useState([]);   // notes covers for the rotating belt
-  const [examLeft, setExamLeft] = useState([['–', 'days'], ['–', 'hours']]);
+  const [examLeft, setExamLeft] = useState([['–', 'days'], ['–', 'hours'], ['–', 'minutes']]); // time left in the winter vacations
   const [todayPk, setTodayPk] = useState('');
   useEffect(() => {
     fetch('/notes/notes.json').then((r) => r.json()).then((d) => setCovers(d.filter((n) => n.kind === 'mcqs'))).catch(() => {});
-    try { const g = +localStorage.getItem('coeExamClass'); if (g >= 6 && g <= 8) setExC(g); } catch {}
-    const start = new Date('2026-12-07T10:00:00+05:00').getTime();
+    const start = new Date(SCHOOL_OPENS).getTime();
     const t = () => {
       const ms = start - Date.now();
       setTodayPk(new Date().toLocaleString('en-CA', { timeZone: 'Asia/Karachi' }).slice(0, 10));
@@ -361,7 +381,7 @@ export default function HomePage() {
         <div className="ix-shade" aria-hidden="true" />
         <div className="ix-frame" aria-hidden="true" />
         <div className="ix-hero-in">
-          <div className="ix-word">
+          <div className="ix-word two">
             <span className="ix-kicker">Learn and grow at</span>
             <h1>
               <span className="ix-coe">COE</span>
@@ -369,6 +389,7 @@ export default function HomePage() {
             </h1>
             <span className="ix-ur" lang="ur" dir="rtl">سینٹر آف ایکسیلینس سیالکوٹ (بوائز)</span>
             <a href="/smart-syllabus-10" className="ix-new"><em>New</em><span>10th Class Smart Syllabus <small>(ALP 2026–27)</small></span><b aria-hidden="true">→</b></a>
+            {todayPk < '2027-01-19' && <a href="/winter-homework-2026" className="ix-new win"><em>New</em><span>Winter Vacation Homework <small>(6, 7 and 8)</small></span><b aria-hidden="true">→</b></a>}
           </div>
           <div className="ix-polas">
             {SLIDES.map((s, i) => (
@@ -414,33 +435,33 @@ export default function HomePage() {
         {/* ── Live numbers: visitors, downloads, tests taken, papers generated ── */}
         <LiveStats />
 
-        {/* ── Upcoming examination ── */}
-        <section className="ex" aria-labelledby="ex-h">
+        {/* ── Winter vacation homework: countdown and the work for each day ── */}
+        <section className="ex" id="winter-homework" aria-labelledby="ex-h">
           <div className="ex-in">
             <div className="ex-left">
-              <span className="pill">Upcoming examination</span>
-              <h2 id="ex-h">Mid-Term SBA 2026-27</h2>
-              <p>Classes 6, 7 and 8 · Monday 7 to Friday 18 December 2026</p>
-              <div className="ex-count" aria-live="polite">
-                {examLeft ? examLeft.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>) : <div className="wide"><b>On now</b><span>Check today's paper</span></div>}
+              <span className="pill">Winter vacations</span>
+              <h2 id="ex-h">Winter Vacation Homework</h2>
+              <p>Classes 6, 7 and 8 · Thursday 24 December 2026 to Sunday 17 January 2027</p>
+              <p className="ex-ur" lang="ur" dir="rtl">سردیوں کی چھٹیوں کا کام</p>
+              <p className="ex-until">{examLeft ? 'Time left in the vacations' : ''}</p>
+              <div className="ex-count" aria-live="off">
+                {examLeft ? examLeft.map(([n, l]) => <div key={l}><b>{n}</b><span>{l}</span></div>) : <div className="wide"><b>School is open</b><span>Give your homework to your subject teachers</span></div>}
               </div>
               <div className="ex-acts">
-                <a href="/mid-term-2026-27" className="ex-btn gold"><Icon name="cal" />Full date sheet</a>
-                <a href="/mid-term-2026-27#syllabus" className="ex-btn">Syllabus</a>
-                <a href="/notes-2026" className="ex-btn">Expected questions</a>
+                <a href="/winter-homework-2026" className="ex-btn gold"><Icon name="book" />Get the homework</a>
+                <a href="/winter-homework-2026#guide" className="ex-btn">Video for parents</a>
               </div>
             </div>
             <div className="ex-right">
-              <div className="ex-tabs" role="group" aria-label="Class">
-                {[6, 7, 8].map((c) => <button key={c} type="button" aria-pressed={exC === c} onClick={() => setExC(c)}>Class {c}</button>)}
-              </div>
-              <ol className="ex-list">
-                {DATESHEET.map((r) => (
-                  <li key={r[0]} className={r[0] < todayPk ? 'done' : ''}>
-                    <time><b>{r[1]}</b>{r[2]}</time><span>{r[exC - 3]}</span>
+              <h3 className="ex-h3">Work for each day</h3>
+              <ol className="ex-list wide">
+                {winterDays(todayPk).map((r) => (
+                  <li key={r[0]} className={r[0] === todayPk ? 'now' : ''}>
+                    <time dateTime={r[0]}><b>{r[1]}</b>{r[2]}</time><span>{r[3]}{r[0] === todayPk && <em>Today</em>}</span>
                   </li>
                 ))}
               </ol>
+              <a href="/winter-homework-2026#timetable" className="ex-more">See all 25 days</a>
             </div>
           </div>
         </section>
@@ -672,6 +693,7 @@ const CSS = `
 .ix-ur{display:block;margin-top:14px;font-family:COEUrdu,'Noto Nastaliq Urdu',serif;font-size:clamp(18px,1.8vw,26px);line-height:2;color:var(--gold2);text-align:left}
 .hp .ix-new{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:10px 18px 10px 10px;border-radius:999px;background:#B3202A;color:#fff;text-decoration:none;font:700 clamp(16px,1.5vw,21px)/1.15 'Josefin Sans',sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:ixFlash 1.4s ease-in-out infinite}
 .ix-new em{font-style:normal;font:800 13px/1 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--gold2);color:var(--deep);border-radius:999px;padding:6px 10px}
+@media (min-width:1001px){.ix-hero:has(.ix-new.win){min-height:800px}.ix-word.two{zoom:.86}.ix-word.two .ix-new.win{margin-top:12px}}
 .ix-new small{font-size:.8em;color:var(--gold2)}
 .ix-new b{font-size:1.2em;transition:transform .2s}
 .hp .ix-new:hover{background:#8E1820}.hp .ix-new:hover b{transform:translateX(4px)}
@@ -996,7 +1018,7 @@ const CSS = `
 /* ══ header: hot link ══ */
 .hp .ix-util .ix-hot{color:var(--gold2);border-bottom:2px solid var(--gold)}
 
-/* ══ Upcoming examination ══ */
+/* ══ Winter vacation homework ══ */
 .ex{background:linear-gradient(120deg,#0C0C3C,#1F2A86);color:#fff;position:relative;overflow:hidden}
 .ex::before{content:"";position:absolute;inset:0;background:var(--pattern) 0 0/120px 120px;opacity:.06}
 .ex-in{position:relative;max-width:1280px;margin:0 auto;padding:80px 6%;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
@@ -1023,7 +1045,13 @@ const CSS = `
 .ex-list time{font-size:15px;color:var(--moss);white-space:nowrap}
 .ex-list time b{display:inline-block;width:38px;color:var(--royal)}
 .ex-list span{font-weight:700;color:var(--navy);font-size:16.5px}
-.ex-list li.done{opacity:.45}
+.ex-list li.now{background:#FFF6E0;border-radius:10px;border-bottom-color:transparent}
+.ex-list li em{display:inline-block;margin-left:10px;background:#B3202A;color:#fff;font:700 13px/1 'Source Sans 3',sans-serif;padding:4px 9px;border-radius:6px;vertical-align:1px}
+.ex-h3{font:700 26px/1.1 'Josefin Sans',sans-serif !important;color:var(--navy);margin:4px 6px 10px !important}
+.ex-more{display:inline-block;margin:12px 6px 10px;font-weight:700;color:var(--royal)}
+.ex-left .ex-ur{font-family:COEUrdu,'Noto Nastaliq Urdu',serif;font-size:26px;line-height:2.1;color:var(--gold2);text-align:left;margin-top:6px}
+.ex-left .ex-until{margin-top:14px;font-weight:700;color:#fff}
+.ex-until+.ex-count{margin-top:10px}
 
 /* ══ Notes belt ══ */
 .nb{background:#fff;padding:90px 0 80px;overflow:hidden}

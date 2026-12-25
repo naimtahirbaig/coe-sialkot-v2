@@ -6,6 +6,7 @@ export const MENU = [
     label: 'Students',
     intro: 'Everything a student needs: practise, take tests and revise.',
     links: [
+      { href: '/winter-homework-2026', title: 'Winter vacation homework', text: 'Classes 6, 7 and 8: files, timetable and video for parents' },
       { href: '/smart-syllabus-10',   title: '10th Class Smart Syllabus', text: 'ALP 2026–27: 175 tests and papers in 9 subjects' },
       { href: '/practice-tests-2026', title: 'Practice tests',     text: 'Any chapter, any time, nothing saved' },
       { href: '/online-tests-2026',   title: 'Online Tests 2026',  text: 'Real chapter tests on announced dates' },
@@ -59,7 +60,7 @@ export const QUICK = [
   { href: '/notes-2026',          label: 'Notes',          icon: 'book' },
   { href: '/smart-syllabus-10',   label: 'Class 10 Smart Syllabus', icon: 'book' },
   { href: '/textbooks-2026',      label: 'Textbooks',      icon: 'book' },
-  { href: '/mid-term-2026-27',    label: 'Date sheet',     icon: 'cal' },
+  { href: '/winter-homework-2026', label: 'Winter homework', icon: 'cal' },
   { href: '/notice-board',             label: 'Notice board',   icon: 'bell' },
 ];
 
@@ -70,6 +71,7 @@ export const AUTHORITIES = [
 ];
 
 export const FOOT_LINKS = [
+  { href: '/winter-homework-2026', label: 'Winter homework' },
   { href: '/practice-tests-2026', label: 'Practice tests' },
   { href: '/online-tests-2026',   label: 'Online Tests' },
   { href: '/notes-2026',          label: 'Notes' },
@@ -87,6 +89,7 @@ export const SECTIONS = {
   students: {
     label: 'Students', href: '/practice-tests-2026', photo: '/home/photos/library-2.webp',
     sub: [
+      { href: '/winter-homework-2026', label: 'Winter homework' },
       { href: '/practice-tests-2026', label: 'Practice tests' },
       { href: '/online-tests-2026', label: 'Online Tests 2026' },
       { href: '/notes-2026', label: 'Notes & expected questions' },
@@ -111,6 +114,7 @@ export const SECTIONS = {
     label: 'Notice Board', href: '/notice-board', photo: '/home/photos/assembly-speech.webp',
     sub: [
       { href: '/notice-board', label: 'All notices' },
+      { href: '/winter-homework-2026', label: 'Winter homework' },
       { href: '/mid-term-2026-27', label: 'Mid-Term date sheet' },
       { href: '/student-resources', label: 'Student resources' },
     ],
